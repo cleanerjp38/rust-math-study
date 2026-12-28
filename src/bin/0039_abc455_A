@@ -1,0 +1,41 @@
+use std::io;
+
+fn get_input() -> (i32, i32, i32) {
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).expect("INPUT Error");
+
+    let v: Vec<i32> = input.
+        split_whitespace().
+        map(|s| s.parse().expect("OUTPUT Error")).
+        collect();
+
+        (v[0], v[1], v[2])
+}
+
+struct Integer {
+    a: i32,
+    b: i32,
+    c: i32,
+}
+
+impl Integer {
+    fn new() -> Self {
+        let (x, y, z) = get_input();
+        Self { a: (x), b: (y), c: (z) }
+    }
+
+    fn is_matched(&self) -> bool {
+        self.a != self.b && self.b == self.c
+    }
+}
+
+fn main() {
+    let checker = Integer::new();
+
+    if checker.is_matched() {
+        print!("Yes");
+    } else {
+        print!("No");
+    }
+}
+//0039_abc455_A
